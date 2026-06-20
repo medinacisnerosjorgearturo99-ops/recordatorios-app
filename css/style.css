@@ -1,0 +1,391 @@
+:root {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-hover: #273449;
+  --texto: #e2e8f0;
+  --texto-tenue: #94a3b8;
+  --primario: #6366f1;
+  --primario-hover: #4f46e5;
+  --exito: #22c55e;
+  --exito-hover: #16a34a;
+  --peligro: #ef4444;
+  --borde: #334155;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.reloj {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primario);
+}
+
+main {
+  padding: 16px;
+}
+
+.aviso {
+  background: var(--bg-card);
+  border: 1px solid var(--primario);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.aviso p {
+  margin-bottom: 10px;
+  color: var(--texto-tenue);
+  font-size: 14px;
+}
+
+.lista-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lista-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lista-header h2 {
+  font-size: 16px;
+  color: var(--texto-tenue);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lista-recordatorios {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-vacia {
+  text-align: center;
+  color: var(--texto-tenue);
+  padding: 40px 20px;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Tarjeta de recordatorio */
+.recordatorio-card {
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--borde);
+}
+
+.recordatorio-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recordatorio-nombre {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recordatorio-detalle {
+  font-size: 13px;
+  color: var(--texto-tenue);
+}
+
+.recordatorio-acciones {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--texto-tenue);
+  font-size: 18px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.icon-btn:active {
+  background: var(--bg-card-hover);
+}
+
+/* Botones generales */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 18px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primario);
+  color: white;
+}
+
+.btn-primary:active {
+  background: var(--primario-hover);
+}
+
+.btn-secundario {
+  background: var(--bg-card-hover);
+  color: var(--texto);
+}
+
+.btn-exito {
+  background: var(--exito);
+  color: white;
+}
+
+.btn-exito:active {
+  background: var(--exito-hover);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+}
+
+.modal-content {
+  background: var(--bg-card);
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.modal-content label {
+  font-size: 13px;
+  color: var(--texto-tenue);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="time"],
+.modal-content select {
+  background: var(--bg);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  width: 100%;
+}
+
+.tipo-selector {
+  display: flex;
+  gap: 8px;
+}
+
+.tipo-btn {
+  flex: 1;
+  background: var(--bg);
+  color: var(--texto-tenue);
+  border: 1px solid var(--borde);
+  padding: 10px;
+  font-size: 14px;
+}
+
+.tipo-btn.activo {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+.config-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--borde);
+}
+
+.dias-selector {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.dia-btn {
+  flex: 1;
+  background: var(--bg-card-hover);
+  color: var(--texto-tenue);
+  padding: 10px 0;
+  font-size: 14px;
+  border: 1px solid var(--borde);
+}
+
+.dia-btn.activo {
+  background: var(--primario);
+  color: white;
+  border-color: var(--primario);
+}
+
+.hora-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hora-item label {
+  margin: 0;
+  min-width: 70px;
+}
+
+.hora-select-grupo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.select-hora {
+  background: var(--bg);
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+  text-align: center;
+}
+
+.hora-separador {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--texto-tenue);
+}
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-botones button {
+  flex: 1;
+}
+
+/* Modal de alerta */
+.modal-alerta-content {
+  text-align: center;
+  border-radius: 20px;
+  margin: auto 16px;
+  align-self: center;
+}
+
+.alerta-icono {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.alerta-subtitulo {
+  color: var(--texto-tenue);
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+
+.alerta-botones {
+  display: flex;
+  gap: 10px;
+}
+
+.alerta-botones button {
+  flex: 1;
+}
+
+.snooze-opciones {
+  margin-top: 18px;
+  border-top: 1px solid var(--borde);
+  padding-top: 16px;
+}
+
+.snooze-opciones p {
+  font-size: 13px;
+  color: var(--texto-tenue);
+  margin-bottom: 10px;
+}
+
+.snooze-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.snooze-btn {
+  background: var(--bg);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  font-size: 14px;
+}
