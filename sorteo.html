@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Sorteo de Torneo</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/sorteo.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <a class="back-link" href="index.html">← Recordatorios</a>
+      <p class="eyebrow">Demo en teléfono</p>
+      <h1>Sorteo de Torneo</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Registro de participante</h2>
+      <form id="registroForm" autocomplete="off">
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" required placeholder="Ej. Juan Pérez" enterkeyhint="next" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="peso">Peso (kg)</label>
+            <input type="number" step="0.1" min="0" inputmode="decimal" id="peso" required placeholder="75.5" enterkeyhint="next" />
+          </div>
+          <div class="form-group">
+            <label for="registro">N.º de registro</label>
+            <input type="text" id="registro" inputmode="numeric" required placeholder="1045" enterkeyhint="next" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="equipo">Equipo / academia</label>
+          <input type="text" id="equipo" required placeholder="Ej. Cobra Kai" enterkeyhint="done" autocapitalize="characters" />
+        </div>
+        <button type="submit" class="btn-primary">Añadir participante</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Participantes (<span id="contador">0</span>)</h2>
+        <button id="btnLimpiar" class="btn-ghost" type="button" hidden>Vaciar</button>
+      </div>
+      <div id="listaParticipantes">
+        <p class="muted">No hay participantes registrados aún.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="resultadosPanel" hidden>
+      <h2>Enfrentamientos oficiales</h2>
+      <div id="listaEnfrentamientos"></div>
+
+      <h3 class="danger-title">Sin emparejar</h3>
+      <p class="muted small">Pase directo / sin rival de otro equipo</p>
+      <div id="listaSinEmparejar"></div>
+
+      <button id="btnCompartir" class="btn-secondary" type="button">Compartir sorteo</button>
+    </section>
+  </main>
+
+  <div class="cta-bar" id="ctaBar" hidden>
+    <button id="btnSorteo" class="btn-success" type="button">Generar sorteo</button>
+  </div>
+
+  <script src="js/sorteo.js"></script>
+</body>
+</html>

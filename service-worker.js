@@ -4,15 +4,18 @@
  * Mas adelante se puede extender para funcionar offline (cache de archivos).
  */
 
-const CACHE_NAME = "recordatorios-cache-v1";
+const CACHE_NAME = "recordatorios-cache-v2";
 const ARCHIVOS_CACHE = [
   "/",
   "/index.html",
+  "/sorteo.html",
   "/css/style.css",
+  "/css/sorteo.css",
   "/js/reminders.js",
   "/js/scheduler.js",
   "/js/notifications.js",
   "/js/app.js",
+  "/js/sorteo.js",
   "/manifest.json",
   "/audio/alerta.mp3",
 ];
