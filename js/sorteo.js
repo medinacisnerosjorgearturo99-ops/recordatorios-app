@@ -67,6 +67,14 @@ function escaparHtml(texto) {
   return div.innerHTML;
 }
 
+function escaparAttr(texto) {
+  return String(texto)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function actualizarListaUI() {
   contadorUI.textContent = String(participantes.length);
   btnLimpiar.hidden = participantes.length === 0;
@@ -85,7 +93,7 @@ function actualizarListaUI() {
           <strong>${escaparHtml(p.nombre)}</strong>
           <span>${escaparHtml(p.equipo)} · ${p.peso} kg · Reg. ${escaparHtml(p.registro)}</span>
         </div>
-        <button type="button" class="btn-borrar" data-borrar="${p.id}" aria-label="Quitar a ${escaparHtml(p.nombre)}">×</button>
+        <button type="button" class="btn-borrar" data-borrar="${p.id}" aria-label="Quitar a ${escaparAttr(p.nombre)}">×</button>
       </div>
     `
     )
