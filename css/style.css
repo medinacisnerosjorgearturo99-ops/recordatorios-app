@@ -41,6 +41,15 @@ body {
   font-weight: 600;
 }
 
+.link-sorteo {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--primario);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .reloj {
   font-size: 22px;
   font-weight: 700;
